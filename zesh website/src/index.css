@@ -1,0 +1,362 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Inter', system-ui, sans-serif;
+}
+
+/* ====================================================
+   DESIGN TOKENS
+==================================================== */
+:root {
+  --bg-primary:    #191510;
+  --bg-surface:    #201c16;
+  --bg-elevated:   #2c261e;
+  --text-primary:  #ffffff;
+  --text-secondary:#c8bfaf;
+  --text-muted:    #8a7f72;
+  --accent-primary:#fcaf3b;
+  --accent-secondary:#ffd27a;
+  --border-subtle: rgba(255,255,255,0.07);
+  --glass-bg:      rgba(255,255,255,0.03);
+  --glass-border:  rgba(255,255,255,0.07);
+  --ease-std:      cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ====================================================
+   RESET & BASE
+==================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  /* Warm amber glow anchored top-center — matches reference */
+  background-image:
+    radial-gradient(ellipse 140% 90% at 55% -5%, rgba(252, 175, 59, 0.32) 0%, rgba(180, 95, 0, 0.18) 38%, transparent 62%),
+    radial-gradient(ellipse 80% 60% at 8%  55%,  rgba(200, 100,  0, 0.13) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 95% 80%,  rgba(160,  70,  0, 0.10) 0%, transparent 55%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  min-width: 320px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a  { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: none; background: none; }
+::selection { background: rgba(252,175,59,0.32); color: #0d0a06; }
+
+/* ====================================================
+   LAYOUT
+==================================================== */
+.page-container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left:  clamp(1.25rem, 4vw, 2.5rem);
+  padding-right: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* Hero sections sit under the fixed nav (80px) */
+.hero-pad   { padding-top: clamp(7rem, 14vw, 10rem); }
+/* Standard section vertical rhythm */
+.sec        { padding-top: clamp(5rem, 9vw, 7rem); }
+/* Bottom breathing room */
+.sec-last   { padding-top: clamp(5rem, 9vw, 7rem); padding-bottom: clamp(6rem, 10vw, 9rem); }
+
+/* ====================================================
+   TYPOGRAPHY
+==================================================== */
+.eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* eyebrow with a small amber line prepended */
+.eyebrow-line {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 700;
+  line-height: 1;
+}
+.eyebrow-line::before {
+  content: '';
+  display: block;
+  width: 1.75rem;
+  height: 1.5px;
+  background: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.display-hero {
+  font-weight: 900;
+  font-size: clamp(2.8rem, 5.5vw, 5.2rem);
+  line-height: 1.0;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.section-heading {
+  font-weight: 900;
+  font-size: clamp(2rem, 4vw, 3.8rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.card-heading {
+  font-weight: 700;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.body-lg {
+  font-size: clamp(0.92rem, 1.2vw, 1.05rem);
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.body-sm {
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+.label-mono {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* ====================================================
+   BUTTONS
+==================================================== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 2rem;
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #fcaf3b 0%, #ffd27a 100%);
+  color: #160e00;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: transform 220ms var(--ease-std), box-shadow 220ms var(--ease-std);
+  box-shadow: 0 6px 20px rgba(252,175,59,0.28);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px rgba(252,175,59,0.42);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 2rem;
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: transform 220ms var(--ease-std), border-color 220ms var(--ease-std), color 220ms var(--ease-std);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.btn-secondary:hover {
+  transform: translateY(-2px);
+  border-color: rgba(252,175,59,0.45);
+  color: var(--accent-primary);
+}
+
+/* ====================================================
+   DIVIDERS — table-cell style
+==================================================== */
+.grid-table {
+  border-top:  1px solid var(--border-subtle);
+  border-left: 1px solid var(--border-subtle);
+}
+
+.grid-cell {
+  border-right:  1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background 300ms var(--ease-std);
+}
+.grid-cell:hover { background: rgba(252,175,59,0.04); }
+
+.row-line {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* ====================================================
+   GLOW BLOBS (reusable)
+==================================================== */
+.glow-amber {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(90px);
+  background: radial-gradient(circle,
+    rgba(252,175,59,0.30) 0%,
+    rgba(180, 95,  0,0.18) 40%,
+    transparent 70%);
+}
+
+.glow-dark {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(110px);
+  background: radial-gradient(circle,
+    rgba(200,95,0,0.35) 0%,
+    rgba(120,55,0,0.18) 45%,
+    transparent 70%);
+}
+
+/* ====================================================
+   CARDS
+==================================================== */
+.surface-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 300ms var(--ease-std), transform 300ms var(--ease-std);
+}
+.surface-card:hover { border-color: rgba(252,175,59,0.25); }
+
+/* ====================================================
+   VENN CIRCLES
+==================================================== */
+.venn-circle {
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 50%;
+  transition: border-color 300ms var(--ease-std), background 300ms var(--ease-std);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  width: clamp(200px, 28vw, 360px);
+  height: clamp(200px, 28vw, 360px);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+}
+.venn-circle:hover {
+  border-color: rgba(252,175,59,0.4);
+  background: rgba(252,175,59,0.03);
+}
+
+/* ====================================================
+   NAV
+==================================================== */
+.nav-pill-link {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  transition: color 180ms ease, background 180ms ease;
+  white-space: nowrap;
+}
+.nav-pill-link:hover, .nav-pill-link.active {
+  color: white;
+  background: rgba(255,255,255,0.07);
+}
+
+/* ====================================================
+   WHY DOT
+==================================================== */
+.why-dot {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 38%,
+    rgba(252,175,59,0.8) 0%,
+    rgba(160, 80,  0,0.7) 60%,
+    rgba(100, 50,  0,0.5) 100%);
+  flex-shrink: 0;
+}
+
+/* ====================================================
+   PORTFOLIO CARD
+==================================================== */
+.portfolio-card {
+  display: block;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 300ms var(--ease-std), transform 300ms var(--ease-std);
+  overflow: hidden;
+}
+.portfolio-card:hover {
+  border-color: rgba(252,175,59,0.3);
+  transform: translateY(-4px);
+}
+
+/* ====================================================
+   FOOTER
+==================================================== */
+.footer-link {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  transition: color 180ms ease;
+  letter-spacing: 0.03em;
+}
+.footer-link:hover { color: var(--accent-primary); }
+
+/* ====================================================
+   RESPONSIVE BREAKPOINTS
+==================================================== */
+/* Very small phones */
+@media (max-width: 480px) {
+  .display-hero { font-size: clamp(2rem, 10vw, 2.8rem); }
+  .section-heading { font-size: clamp(1.6rem, 8vw, 2.2rem); }
+}
+
+/* Tablets — collapse some grids */
+@media (max-width: 768px) {
+  .pg-col-4 { grid-template-columns: repeat(2, 1fr) !important; }
+  .pg-col-3 { grid-template-columns: repeat(2, 1fr) !important; }
+  .pg-col-2 { grid-template-columns: 1fr !important; }
+  .venn-wrap { flex-direction: column !important; align-items: center !important; }
+  .venn-circle { margin-left: 0 !important; }
+  .why-grid { grid-template-columns: 1fr !important; }
+  .hero-cols { grid-template-columns: 1fr !important; }
+  .stats-grid { grid-template-columns: repeat(2,1fr) !important; }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .pg-col-4 { grid-template-columns: 1fr !important; }
+  .contact-grid { grid-template-columns: 1fr !important; }
+  .footer-grid { grid-template-columns: 1fr !important; gap: 3rem !important; }
+}
